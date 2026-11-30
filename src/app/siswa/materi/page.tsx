@@ -4,6 +4,8 @@ import { BookOpen } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { listPublishedMateri, requireStudent } from "@/lib/student";
 
+export const dynamic = 'force-dynamic';
+
 function formatDate(iso: string | null) {
   if (!iso) return "—";
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });

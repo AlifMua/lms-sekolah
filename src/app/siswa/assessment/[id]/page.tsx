@@ -5,6 +5,8 @@ import { notFound } from "next/navigation"
 import { TakeAssessmentClient } from "@/components/student/TakeAssessmentClient"
 import { getAssessmentForTaking, requireStudent } from "@/lib/student"
 
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ id: string }> }
 
 export default async function SiswaAssessmentDetail({ params }: Props) {

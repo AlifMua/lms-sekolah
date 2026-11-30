@@ -3,6 +3,8 @@ import { Card } from "@/components/ui/Card"
 import { summarizeBySubject, type ScoreItem } from "@/lib/grades"
 import { listStudentAssessments, listStudentProjects, requireStudent } from "@/lib/student"
 
+export const dynamic = 'force-dynamic';
+
 const fmt = (n: number | null) => (n === null ? "—" : String(n))
 
 export default async function NilaiPage() {

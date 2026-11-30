@@ -5,6 +5,8 @@ import { ClipboardList } from "lucide-react"
 import { Card } from "@/components/ui/Card"
 import { listStudentAssessments, requireStudent, type StudentAssessmentItem } from "@/lib/student"
 
+export const dynamic = 'force-dynamic';
+
 const typeLabel = { quiz: "Kuis", uts: "UTS", uas: "UAS", tugas: "Tugas" } as const
 
 function fmt(iso: string) {

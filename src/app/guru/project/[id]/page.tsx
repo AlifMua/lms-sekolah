@@ -14,6 +14,8 @@ import "@/models/Subject";
 import "@/models/Class";
 import "@/models/User";
 
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ id: string }> };
 
 export default async function GuruProjectDetail({ params }: Props) {

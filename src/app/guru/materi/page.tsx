@@ -8,6 +8,8 @@ import "@/models/Class"
 import { MateriPageClient } from "@/components/teacher/MateriPageClient"
 import type { MateriItem } from "@/components/teacher/MateriDialog"
 
+export const dynamic = 'force-dynamic';
+
 type RawMaterial = {
   _id: unknown
   title: string

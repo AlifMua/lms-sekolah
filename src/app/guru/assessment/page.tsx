@@ -10,6 +10,8 @@ import Question from "@/models/Question"
 import "@/models/Subject"
 import "@/models/Class"
 
+export const dynamic = 'force-dynamic';
+
 type RawAssessment = {
   _id: unknown
   title: string

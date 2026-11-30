@@ -4,6 +4,8 @@ import { JurusanBrowser } from "@/components/admin/JurusanBrowser";
 import { Card } from "@/components/ui/Card";
 import { getJurusanDetail } from "@/lib/admin-data";
 
+export const dynamic = 'force-dynamic';
+
 type JurusanDetailPageProps = {
   params: Promise<{ slug: string }>;
 };

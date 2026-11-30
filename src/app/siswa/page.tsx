@@ -6,6 +6,8 @@ import { getStudentDashboard, requireStudent } from "@/lib/student";
 import { listAnnouncements } from "@/actions/admin/announcement";
 import { AnnouncementWidget } from "@/components/shared/AnnouncementWidget";
 
+export const dynamic = 'force-dynamic';
+
 export default async function SiswaDashboard() {
   const student = await requireStudent();
   const [info, announcements] = await Promise.all([

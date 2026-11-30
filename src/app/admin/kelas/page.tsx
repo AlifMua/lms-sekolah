@@ -6,6 +6,8 @@ import { KelasPageClient, type KelasRow } from '@/components/admin/KelasPageClie
 import type { JurusanItem } from '@/components/admin/dialogs/JurusanDialog';
 import type { TahunAjaranItem } from '@/components/admin/dialogs/TahunAjaranDialog';
 
+export const dynamic = 'force-dynamic';
+
 export default async function KelasPage() {
   await connectDB();
 

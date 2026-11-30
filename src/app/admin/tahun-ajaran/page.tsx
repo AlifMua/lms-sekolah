@@ -3,6 +3,8 @@ import AcademicYear from '@/models/AcademicYear';
 import { TahunAjaranPageClient } from '@/components/admin/TahunAjaranPageClient';
 import type { TahunAjaranItem } from '@/components/admin/dialogs/TahunAjaranDialog';
 
+export const dynamic = 'force-dynamic';
+
 export default async function TahunAjaranPage() {
   await connectDB();
   const raw = await AcademicYear.find({})

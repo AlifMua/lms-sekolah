@@ -10,6 +10,8 @@ import Class from "@/models/Class"
 import { listAnnouncements } from "@/actions/admin/announcement"
 import { AnnouncementWidget } from "@/components/shared/AnnouncementWidget"
 
+export const dynamic = 'force-dynamic';
+
 export default async function GuruDashboard() {
   const teacher = await requireTeacher()
   const { academicYear, assignments } = await getTeacherScope(teacher.id)

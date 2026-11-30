@@ -4,6 +4,8 @@ import { getTeacherGradebook } from "@/lib/teacher-grades"
 import { getTeacherScope, requireTeacher } from "@/lib/teacher"
 import { ExportExcelButton } from "@/components/shared/ExportExcelButton"
 
+export const dynamic = 'force-dynamic';
+
 const fmt = (n: number | null) => (n === null ? "—" : String(n))
 const KKM = 75
 

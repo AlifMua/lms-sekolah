@@ -18,6 +18,8 @@ import "@/models/Subject"
 import "@/models/Class"
 import "@/models/User"
 
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ id: string }> }
 
 const statusText = { draft: "Draft", active: "Aktif", closed: "Ditutup" } as const

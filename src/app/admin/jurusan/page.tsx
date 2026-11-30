@@ -3,6 +3,8 @@ import Major from '@/models/Major';
 import { JurusanPageClient } from '@/components/admin/JurusanPageClient';
 import type { JurusanItem } from '@/components/admin/dialogs/JurusanDialog';
 
+export const dynamic = 'force-dynamic';
+
 export default async function JurusanListPage() {
   await connectDB();
   const rawMajors = await Major.find({}).sort({ abbreviation: 1 }).lean<JurusanItem[]>();

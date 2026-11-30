@@ -3,6 +3,8 @@ import Subject from '@/models/Subject';
 import { MapelPageClient } from '@/components/admin/MapelPageClient';
 import type { MapelItem } from '@/components/admin/dialogs/MapelDialog';
 
+export const dynamic = 'force-dynamic';
+
 export default async function MapelPage() {
   await connectDB();
   const raw = await Subject.find({})

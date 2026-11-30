@@ -1,6 +1,8 @@
 import { requirePrincipal, getGuruBebanMengajar } from "@/lib/kepsek";
 import { Card } from "@/components/ui/Card";
 
+export const dynamic = 'force-dynamic';
+
 export default async function KepsekGuruPage() {
   await requirePrincipal();
   const guruList = await getGuruBebanMengajar();

@@ -6,6 +6,8 @@ import TeachingAssignment from "@/models/TeachingAssignment";
 import { GuruPageClient } from "@/components/admin/GuruPageClient";
 import type { GuruItem } from "@/components/admin/dialogs/GuruDialog";
 
+export const dynamic = 'force-dynamic';
+
 type ProfileLean = {
   _id: unknown;
   nip: string;

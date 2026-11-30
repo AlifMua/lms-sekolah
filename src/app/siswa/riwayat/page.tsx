@@ -2,6 +2,8 @@
 import { Card } from "@/components/ui/Card"
 import { listStudentAssessments, listStudentProjects, requireStudent } from "@/lib/student"
 
+export const dynamic = 'force-dynamic';
+
 const dt = (iso: string) => new Date(iso).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })
 
 /** Waktu server saat halaman dirender (halaman ini dinamis karena bergantung pada session). */

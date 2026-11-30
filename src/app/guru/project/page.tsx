@@ -10,6 +10,8 @@ import StudentProfile from "@/models/StudentProfile";
 import "@/models/Subject";
 import "@/models/Class";
 
+export const dynamic = 'force-dynamic';
+
 type RawProject = {
   _id: unknown;
   title: string;

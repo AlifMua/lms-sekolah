@@ -5,6 +5,8 @@ import Class from "@/models/Class";
 import Major from "@/models/Major";
 import { SiswaPageClient, type SiswaRow } from "@/components/admin/SiswaPageClient";
 
+export const dynamic = 'force-dynamic';
+
 type StudentProfileLean = {
   _id: unknown;
   nis: string;

@@ -5,6 +5,8 @@ import { getAdminStats, listJurusan } from "@/lib/admin-data";
 import { listAnnouncements } from "@/actions/admin/announcement";
 import { AnnouncementAdminPanel } from "@/components/admin/AnnouncementAdminPanel";
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminDashboardPage() {
   const [adminStats, jurusanList, announcements] = await Promise.all([
     getAdminStats(),

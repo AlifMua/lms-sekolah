@@ -5,6 +5,8 @@ import { ProfilPenggunaTab } from "@/components/admin/ProfilPenggunaTab";
 import { ProfilSekolahTab } from "@/components/admin/ProfilSekolahTab";
 import { getSchoolSetting, getSystemStats } from "@/actions/admin/pengaturan";
 
+export const dynamic = 'force-dynamic';
+
 export default async function PengaturanPage() {
   const session = await getServerSession(authOptions);
   const [schoolSetting, stats] = await Promise.all([getSchoolSetting(), getSystemStats()]);

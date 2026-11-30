@@ -6,6 +6,8 @@ import {
 } from "@/lib/kepsek";
 import { KepsekCharts } from "@/components/kepsek/KepsekCharts";
 
+export const dynamic = 'force-dynamic';
+
 export default async function KepsekDashboard() {
   await requirePrincipal();
 
