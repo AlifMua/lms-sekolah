@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Plus, Pencil, Trash2, CheckCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -23,9 +23,9 @@ type DialogState =
 export function TahunAjaranPageClient({ items }: Props) {
   const [dialog, setDialog] = useState<DialogState>({ type: 'none' });
 
-  function close() {
-    setDialog({ type: 'none' });
-  }
+  const close = useCallback(() => {
+    setDialog((prev) => (prev.type === 'none' ? prev : { type: 'none' }));
+  }, []);
 
   const semesterLabel = (s: string) => (s === 'ganjil' ? 'Ganjil' : 'Genap');
 
@@ -114,8 +114,10 @@ export function TahunAjaranPageClient({ items }: Props) {
         </div>
       )}
 
-      {/* Dialogs */}
-      <TahunAjaranDialog mode="create" isOpen={dialog.type === 'create'} onClose={close} />
+      {/* Dialogs — dirender hanya saat dibuka agar state form (useActionState) selalu segar */}
+      {dialog.type === 'create' && (
+        <TahunAjaranDialog mode="create" isOpen onClose={close} />
+      )}
       {dialog.type === 'edit' && (
         <TahunAjaranDialog mode="edit" isOpen onClose={close} item={dialog.item} />
       )}

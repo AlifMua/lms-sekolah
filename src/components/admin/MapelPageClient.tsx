@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -33,9 +33,9 @@ const categoryBadge: Record<string, string> = {
 export function MapelPageClient({ items }: Props) {
   const [dialog, setDialog] = useState<DialogState>({ type: 'none' });
 
-  function close() {
-    setDialog({ type: 'none' });
-  }
+  const close = useCallback(() => {
+    setDialog((prev) => (prev.type === 'none' ? prev : { type: 'none' }));
+  }, []);
 
   return (
     <>
@@ -108,8 +108,8 @@ export function MapelPageClient({ items }: Props) {
         </Card>
       )}
 
-      {/* Dialogs */}
-      <MapelDialog mode="create" isOpen={dialog.type === 'create'} onClose={close} />
+      {/* Dialogs — dirender hanya saat dibuka agar state form (useActionState) selalu segar */}
+      {dialog.type === 'create' && <MapelDialog mode="create" isOpen onClose={close} />}
       {dialog.type === 'edit' && (
         <MapelDialog mode="edit" isOpen onClose={close} item={dialog.item} />
       )}

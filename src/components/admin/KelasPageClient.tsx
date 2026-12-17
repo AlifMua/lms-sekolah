@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -34,9 +34,9 @@ type DialogState =
 export function KelasPageClient({ items, jurusanList, tahunAjaranList }: Props) {
   const [dialog, setDialog] = useState<DialogState>({ type: 'none' });
 
-  function close() {
-    setDialog({ type: 'none' });
-  }
+  const close = useCallback(() => {
+    setDialog((prev) => (prev.type === 'none' ? prev : { type: 'none' }));
+  }, []);
 
   return (
     <>
@@ -110,14 +110,16 @@ export function KelasPageClient({ items, jurusanList, tahunAjaranList }: Props) 
         </Card>
       )}
 
-      {/* Dialogs */}
-      <KelasDialog
-        mode="create"
-        isOpen={dialog.type === 'create'}
-        onClose={close}
-        jurusanList={jurusanList}
-        tahunAjaranList={tahunAjaranList}
-      />
+      {/* Dialogs — dirender hanya saat dibuka agar state form (useActionState) selalu segar */}
+      {dialog.type === 'create' && (
+        <KelasDialog
+          mode="create"
+          isOpen
+          onClose={close}
+          jurusanList={jurusanList}
+          tahunAjaranList={tahunAjaranList}
+        />
+      )}
       {dialog.type === 'edit' && (
         <KelasDialog
           mode="edit"
