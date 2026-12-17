@@ -289,7 +289,7 @@ export async function getKepsekGradebook(): Promise<KepsekGradebookGroup[]> {
       Array<{
         _id: unknown;
         teacher: { username: string } | null;
-        subject: { name: string } | null;
+        subject: { _id: unknown; name: string } | null;
         class: { _id: unknown; name: string; major: unknown } | null;
         academicYear: unknown;
       }>
@@ -345,7 +345,7 @@ export async function getKepsekGradebook(): Promise<KepsekGradebookGroup[]> {
   return assignments
     .filter((a) => a.teacher && a.subject && a.class)
     .map((asg) => {
-      const subjectId = String(asg.subject!);
+      const subjectId = String(asg.subject!._id);
       const classId = String(asg.class!._id);
       const classObj = asg.class as { _id: unknown; name: string; major: unknown };
 
@@ -421,7 +421,7 @@ export async function getGuruBebanMengajar(): Promise<GuruBebanItem[]> {
       Array<{
         _id: unknown;
         teacher: { _id: unknown; username: string } | null;
-        subject: { name: string } | null;
+        subject: { _id: unknown; name: string } | null;
         class: { name: string } | null;
       }>
     >();
